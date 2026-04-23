@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: one90news-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: SEED_ON_STARTUP
+        value: "false"
+      - key: CORS_ORIGINS
+        sync: false
+      - key: CORS_ORIGIN_REGEX
+        value: ^https://([a-zA-Z0-9-]+\.)*vercel\.app$
+      - key: INGESTION_PROVIDERS
+        value: newsapi,mock
+      - key: INGESTION_FALLBACK_TO_MOCK
+        value: "true"
+      - key: NEWS_API_KEY
+        sync: false

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+backend/one90news.db
+frontend/node_modules/
+frontend/.next/
+.env
+.env.local
+
